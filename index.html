@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HESSA SPORT</title>
+<style>
+:root{--p:#7544bd;--p2:#9b72d8;--ink:#241b32;--muted:#81788d;--bg:#f8f6fc;--line:#ece6f4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:24px;font-weight:900;color:var(--p);letter-spacing:.4px}.brand span{color:#30223f}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--p);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#f0eafa;color:var(--p)}button.danger{background:#fff0f0;color:#b52e43}
+.hero{margin:24px 0;background:linear-gradient(115deg,#6840a8,#a783dc);color:white;border-radius:20px;padding:28px}
+.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;color:#f1eaff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:#eee8f7;color:var(--p)}.tab.active{background:var(--p);color:#fff}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 18px #38205208}
+.match-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:15px}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;font-weight:800}
+.score{font-size:23px;color:var(--p)}.team{font-size:14px}.status{font-size:11px;color:var(--p);background:#f1eafa;padding:5px 9px;border-radius:20px}
+.empty{padding:34px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d9cde8;border-radius:16px}
+footer{margin-top:50px;padding:24px;text-align:center;color:var(--muted);font-size:12px}
+.admin{display:none;margin:24px auto}.admin.show{display:block}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,select,textarea{width:100%;padding:11px;border:1px solid #ddd3e9;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.field{margin-bottom:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.adminrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}
+.login{max-width:420px;margin:24px auto}
+.notice{background:#fff8e8;border:1px solid #f1dca7;color:#70551c;border-radius:12px;padding:12px;font-size:13px;line-height:1.7;margin-bottom:14px}
+@media(max-width:600px){.top{height:auto;padding:14px 0;align-items:flex-start;flex-direction:column}.hero h1{font-size:24px}.adminrow{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="wrap top"><div class="brand">HESSA <span>SPORT</span></div><nav><button class="secondary" onclick="showPublic()">الرئيسية</button><button onclick="openAdmin()">لوحة التحكم</button></nav></div></header>
+<main class="wrap">
+<section id="public">
+<div class="hero"><h1>كل المباريات الأوروبية بمكان واحد</h1><p>تابعي جدول المباريات والنتائج التي تضيفينها بنفسك.</p></div>
+<div class="tabs"><button class="tab active" onclick="filterMatches('all',this)">كل المباريات</button><button class="tab" onclick="filterMatches('upcoming',this)">قادمة</button><button class="tab" onclick="filterMatches('live',this)">مباشرة</button><button class="tab" onclick="filterMatches('finished',this)">انتهت</button></div>
+<div class="section-title"><h2>المباريات</h2><span class="small" id="count"></span></div>
+<div id="matches" class="grid"></div>
+<div class="section-title"><h2>الأخبار الرياضية</h2></div><div id="news" class="grid"></div>
+</section>
+<section id="admin" class="admin">
+<div class="section-title"><h2>لوحة إدارة HESSA SPORT</h2><button class="secondary" onclick="showPublic()">عرض الموقع</button></div>
+<div id="login" class="panel login"><h3>دخول الإدارة</h3><div class="notice">هذه نسخة تجريبية محلية. كلمة المرور الافتراضية: <b>hessa2026</b>. غيّريها بعد الدخول.</div><div class="field"><label>كلمة المرور</label><input id="password" type="password" placeholder="أدخلي كلمة المرور"></div><button onclick="login()">دخول</button><p id="loginError" class="small"></p></div>
+<div id="dashboard" class="hidden">
+<div class="notice">التغييرات تُحفظ في هذا المتصفح على هذا الجهاز فقط. للنشر العام ومزامنة البيانات بين الزوار نحتاج لاحقاً قاعدة بيانات وسيرفر وتسجيل دخول آمن.</div>
+<div class="panel"><h3 id="formTitle">إضافة مباراة</h3><input type="hidden" id="editId">
+<div class="formgrid">
+<div class="field"><label>البطولة</label><select id="league"><option>الدوري الإنجليزي</option><option>الدوري الإسباني</option><option>الدوري الإيطالي</option><option>الدوري الألماني</option><option>الدوري الفرنسي</option><option>دوري أبطال أوروبا</option><option>الدوري الأوروبي</option></select></div>
+<div class="field"><label>الفريق الأول</label><input id="home" placeholder="مثلاً: ريال مدريد"></div>
+<div class="field"><label>الفريق الثاني</label><input id="away" placeholder="مثلاً: برشلونة"></div>
+<div class="field"><label>التاريخ</label><input id="date" type="date"></div>
+<div class="field"><label>الوقت (بتوقيت العراق)</label><input id="time" type="time"></div>
+<div class="field"><label>الحالة</label><select id="status"><option value="upcoming">لم تبدأ</option><option value="live">مباشرة</option><option value="finished">انتهت</option></select></div>
+<div class="field"><label>نتيجة الفريق الأول</label><input id="homeScore" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>نتيجة الفريق الثاني</label><input id="awayScore" type="number" min="0" placeholder="0"></div>
+</div><div class="actions"><button onclick="saveMatch()">حفظ المباراة</button><button class="secondary" onclick="resetForm()">إلغاء</button></div></div>
+<div class="panel" style="margin-top:16px"><h3>إدارة المباريات</h3><div id="adminMatches"></div></div>
+<div class="panel" style="margin-top:16px"><h3>إضافة خبر رياضي</h3><div class="field"><label>عنوان الخبر</label><input id="newsTitle" placeholder="عنوان الخبر"></div><div class="field"><label>نص الخبر</label><textarea id="newsBody" rows="3" placeholder="اكتبي تفاصيل الخبر"></textarea></div><button onclick="saveNews()">نشر الخبر</button><div id="adminNews"></div></div>
+<div class="actions"><button class="secondary" onclick="changePassword()">تغيير كلمة المرور</button><button class="danger" onclick="logout()">تسجيل الخروج</button></div>
+</div></section>
+</main><footer>HESSA SPORT © <span id="year"></span> — كرة القدم الأوروبية</footer>
+<script>
+const KEY='hessa_matches_v1', NEWS='hessa_news_v1', PASS='hessa_admin_pass_v1';
+let filter='all', logged=false;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function showPublic(){document.getElementById('public').classList.remove('hidden');document.getElementById('admin').classList.remove('show')}
+function openAdmin(){document.getElementById('public').classList.add('hidden');document.getElementById('admin').classList.add('show');document.getElementById('login').classList.toggle('hidden',logged);document.getElementById('dashboard').classList.toggle('hidden',!logged);if(logged)renderAdmin()}
+function login(){const p=document.getElementById('password').value;const saved=localStorage.getItem(PASS)||'hessa2026';if(p===saved){logged=true;openAdmin()}else document.getElementById('loginError').textContent='كلمة المرور غير صحيحة'}
+function logout(){logged=false;openAdmin()}
+function changePassword(){const p=prompt('اكتبي كلمة المرور الجديدة (6 أحرف على الأقل):');if(p&&p.length>=6){localStorage.setItem(PASS,p);alert('تم تغيير كلمة المرور على هذا المتصفح')}else if(p)alert('كلمة المرور قصيرة')}
+function filterMatches(f,el){filter=f;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderMatches()}
+function renderMatches(){let a=get(KEY,[]).filter(x=>filter==='all'||x.status===filter);document.getElementById('count').textContent=a.length+' مباراة';const box=document.getElementById('matches');box.innerHTML=a.length?a.map(m=>`<article class="card"><div class="match-top"><span>${esc(m.league)}</span><span>${esc(m.date||'')} ${esc(m.time||'')}</span></div><div class="teams"><div class="team">${esc(m.home)}</div><div><div class="score">${m.status==='upcoming'?'—':(m.homeScore??0)+' : '+(m.awayScore??0)}</div><span class="status">${m.status==='live'?'مباشرة':m.status==='finished'?'انتهت':'لم تبدأ'}</span></div><div class="team">${esc(m.away)}</div></div></article>`).join(''):'<div class="empty">لا توجد مباريات حالياً. أضيفي المباريات من لوحة التحكم.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetForm(){['editId','home','away','date','time','homeScore','awayScore'].forEach(x=>document.getElementById(x).value='');document.getElementById('formTitle').textContent='إضافة مباراة'}
+function saveMatch(){if(!logged)return;let home=document.getElementById('home').value.trim(),away=document.getElementById('away').value.trim();if(!home||!away){alert('اكتبي اسمي الفريقين');return}let a=get(KEY,[]),id=document.getElementById('editId').value||String(Date.now());let m={id,league:league.value,home,away,date:date.value,time:time.value,status:status.value,homeScore:homeScore.value===''?null:Number(homeScore.value),awayScore:awayScore.value===''?null:Number(awayScore.value)};let i=a.findIndex(x=>x.id===id);if(i>=0)a[i]=m;else a.push(m);set(KEY,a);resetForm();renderAll();alert('تم حفظ المباراة')}
+function editMatch(id){let m=get(KEY,[]).find(x=>x.id===id);if(!m)return;editId.value=m.id;league.value=m.league;home.value=m.home;away.value=m.away;date.value=m.date;time.value=m.time;status.value=m.status;homeScore.value=m.homeScore??'';awayScore.value=m.awayScore??'';formTitle.textContent='تعديل مباراة';window.scrollTo({top:0,behavior:'smooth'})}
+function deleteMatch(id){if(confirm('متأكدة من حذف المباراة؟')){set(KEY,get(KEY,[]).filter(x=>x.id!==id));renderAll()}}
+function saveNews(){let title=newsTitle.value.trim(),body=newsBody.value.trim();if(!title)return alert('اكتبي عنوان الخبر');let a=get(NEWS,[]);a.unshift({id:String(Date.now()),title,body});set(NEWS,a);newsTitle.value='';newsBody.value='';renderAll()}
+function deleteNews(id){set(NEWS,get(NEWS,[]).filter(x=>x.id!==id));renderAll()}
+function renderAdmin(){document.getElementById('adminMatches').innerHTML=get(KEY,[]).map(m=>`<div class="adminrow"><div><b>${esc(m.home)} × ${esc(m.away)}</b><div class="small">${esc(m.league)} • ${esc(m.date)} ${esc(m.time)}</div></div><div class="actions"><button class="secondary" onclick="editMatch('${m.id}')">تعديل</button><button class="danger" onclick="deleteMatch('${m.id}')">حذف</button></div></div>`).join('')||'<p class="small">لا توجد مباريات مضافة.</p>';document.getElementById('adminNews').innerHTML=get(NEWS,[]).map(n=>`<div class="adminrow"><b>${esc(n.title)}</b><button class="danger" onclick="deleteNews('${n.id}')">حذف</button></div>`).join('')}
+function renderAll(){renderMatches();document.getElementById('news').innerHTML=get(NEWS,[]).map(n=>`<article class="card"><b>${esc(n.title)}</b><p>${esc(n.body)}</p></article>`).join('')||'<div class="empty">لا توجد أخبار منشورة حالياً.</div>';if(logged)renderAdmin()}
+document.getElementById('year').textContent=new Date().getFullYear();renderAll();
+</script></body></html>
